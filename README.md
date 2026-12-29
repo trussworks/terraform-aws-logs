@@ -84,20 +84,20 @@ module "aws_logs" {
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | terraform | >= 1.0 |
-| aws | >= 3.75.0 |
+| aws | >= 5.86.1 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| aws | >= 3.75.0 |
+| ---- | ------- |
+| aws | >= 5.86.1 |
 
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_s3_bucket.aws_logs](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket) | resource |
 | [aws_s3_bucket_acl.aws_logs](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_acl) | resource |
 | [aws_s3_bucket_lifecycle_configuration.aws_logs](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_lifecycle_configuration) | resource |
@@ -116,8 +116,9 @@ module "aws_logs" {
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | s3_bucket_name | S3 bucket to store AWS logs in. | `string` | n/a | yes |
+| abort_incomplete_multipart_upload_days | Number of days after which S3 aborts an incomplete multipart upload. | `number` | `null` | no |
 | alb_account | Account for ALB logs.  By default limits to the current account. | `string` | `""` | no |
 | alb_logs_prefixes | S3 key prefixes for ALB logs. | `list(string)` | ```[ "alb" ]``` | no |
 | allow_alb | Allow ALB service to log to bucket. | `bool` | `false` | no |
@@ -139,7 +140,7 @@ module "aws_logs" {
 | create_public_access_block | Whether to create a public_access_block restricting public access to the bucket. | `bool` | `true` | no |
 | default_allow | Whether all services included in this module should be allowed to write to the bucket by default. Alternatively select individual services. It's recommended to use the default bucket ACL of log-delivery-write. | `bool` | `true` | no |
 | elb_accounts | List of accounts for ELB logs.  By default limits to the current account. | `list(string)` | `[]` | no |
-| elb_logs_prefix | S3 prefix for ELB logs. | `list(string)` | ```[ "elb" ]``` | no |
+| elb_logs_prefix | S3 prefix for ELB logs. | `string` | `"elb"` | no |
 | enable_mfa_delete | A bool that requires MFA to delete the log bucket. | `bool` | `false` | no |
 | enable_s3_log_bucket_lifecycle_rule | Whether the lifecycle rule for the log bucket is enabled. | `bool` | `true` | no |
 | force_destroy | A bool that indicates all objects (including any locked objects) should be deleted from the bucket so the bucket can be destroyed without error. | `bool` | `false` | no |
@@ -160,7 +161,7 @@ module "aws_logs" {
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | aws_logs_bucket | ID of the S3 bucket containing AWS logs. |
 | bucket_arn | ARN of the S3 logs bucket |
 | configs_logs_path | S3 path for Config logs. |
