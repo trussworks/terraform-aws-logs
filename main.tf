@@ -436,7 +436,16 @@ resource "aws_s3_bucket_lifecycle_configuration" "aws_logs" {
     id     = "expire_all_logs"
     status = var.enable_s3_log_bucket_lifecycle_rule ? "Enabled" : "Disabled"
 
-    filter {}
+    dynamic "abort_incomplete_multipart_upload" {
+      for_each = var.abort_incomplete_multipart_upload_days != null ? [var.abort_incomplete_multipart_upload_days] : []
+      content {
+        days_after_initiation = abort_incomplete_multipart_upload.value
+      }
+    }
+
+    filter {
+      prefix = ""
+    }
 
     expiration {
       days = var.s3_log_bucket_retention

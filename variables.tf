@@ -1,3 +1,9 @@
+variable "abort_incomplete_multipart_upload_days" {
+  description = "Number of days after which S3 aborts an incomplete multipart upload."
+  type        = number
+  default     = null
+}
+
 variable "alb_account" {
   description = "Account for ALB logs.  By default limits to the current account."
   default     = ""
